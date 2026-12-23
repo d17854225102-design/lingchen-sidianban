@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>战术板 · 凌晨四点半</title>
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header><div class="flex spread">
+<div class="brand flex"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-30,20,20)" stroke="#0b3933" stroke-width="2.1" fill="none"><circle cx="20" cy="20" r="18" fill="#ff9148"/><path d="M2 20H38 M20 2V38 M7 7Q20 20 7 33 M33 7Q20 20 33 33"/></g></svg>凌晨四点半<span>战术板</span></div>
+<div class="utilities flex"><div id="saved" class="flex"></div><button id="new" class="outline" data-icon="plus">新建</button><button id="export" class="primary" data-icon="download">导出<span class="long" style="margin-left:-8px">战术图</span></button></div>
+</div></header>
+<main>
+<div class="flex spread subnav">
+ <a href="index.html#tactics">← 战术目录</a>
+ <div class="flex"><button id="library" data-icon="folder">我的战术</button><button id="import" data-icon="import">导入战术</button></div>
+</div>
+<div class="heading flex spread"><button id="title" aria-label="编辑战术名称"></button><div id="plans" class="flex" aria-label="切换方案"></div><button id="variant" title="方案管理" aria-label="方案管理" data-icon="config"></button></div>
+<div class="layout">
+<nav class="tools" aria-label="战术板工具" id="tools"></nav>
+<div class="center">
+<div class="board">
+<div class="boardhead flex spread">
+<div class="legend flex"><span><i class="dot"></i>进攻</span><span><i class="dot def"></i>防守</span><span><i class="dot ball"></i>持球</span></div>
+<div class="editbar flex"><button id="undo" data-icon="undo" aria-label="撤销" title="撤销"></button><button id="redo" data-icon="redo" aria-label="重做" title="重做"></button><i></i><button id="clean" data-icon="clear">清线路</button></div>
+</div>
+<svg id="court" viewBox="0 0 860 704" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五对五半场战术图"></svg>
+<div class="playbar flex"><button id="play"></button><div id="track"><div><i id="progress"></i></div><input type="range" id="seek" min="0" max="1000" aria-label="战术进度"></div><span id="time"></span><button id="rate">1×</button></div>
+</div>
+<div id="hint" class="flex"></div>
+</div>
+<aside class="card">
+<div class="flex spread"><h2>战术步骤</h2><span class="count" id="count"></span></div>
+<div id="steps"></div><button id="add" data-icon="plus">添加一步</button>
+<div class="details"><div class="flex spread"><h3>本步讲解</h3><button id="rename" data-icon="edit">编辑步骤</button></div>
+<div class="note"><textarea id="note" rows="3" maxlength="180" aria-label="本步讲解" placeholder="写下队员需要注意的细节…"></textarea></div>
+<div class="flex" id="duration"><span>动作时长</span><button id="less" aria-label="缩短半秒">−</button><b id="seconds"></b><button id="more" aria-label="延长半秒">＋</button></div>
+</div>
+</aside>
+</div>
+</main>
+<dialog id="dialog"><form id="form"><h2 id="question"></h2><p id="description"></p><input id="name" required maxlength="32" aria-label="名称"><select id="preset" aria-label="选择模板"><option value="5">五对五 · 自由布置</option><option value="3">三对三 · 自由布置</option><option value="full">五对五 · 全场</option><option value="demo">高位挡拆 · 示例</option></select><div class="flex"><button type="button" id="remove">删除步骤</button><button type="button" id="cancel">取消</button><button class="primary">确定</button></div></form></dialog>
+<dialog id="picker">
+ <div class="flex spread"><h2 id="picker-title"></h2><button id="dismiss" aria-label="关闭列表">关闭 ×</button></div>
+ <p id="picker-note"></p>
+ <input type="search" id="filter" aria-label="查找战术" placeholder="搜索名称、分类或编号">
+ <div id="results"></div>
+</dialog>
+<dialog id="variants">
+ <h2>方案管理</h2>
+ <p>给两套打法起名，或者把当前方案复制到另一侧，再分别修改。</p>
+ <form id="settings"><label>A 方案<input id="labelA" maxlength="6" required></label>
+ <label>B 方案<input id="labelB" maxlength="6" required></label>
+ <button type="button" id="replicate" class="outline"></button>
+ <div class="flex"><button type="button" id="dismissVariant">取消</button><button class="primary">保存</button></div></form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="board-plays.js"></script>
+<script src="board.js"></script>
+</body></html>

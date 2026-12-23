@@ -21,6 +21,14 @@ const Simulator=(()=>{
     el('title').textContent=topic.title;
     el('quiz').hidden=topic.id!=='T25';
     el('video').onclick=video;
+    el('board').onclick=()=>{
+      stop();
+      const ended=result&&!result.next&&clock>=duration;
+      const positions=ended?state.positions:visible.p;
+      const owner=ended?state.owner:visible.held?.startsWith('A')?visible.held:state.owner;
+      const snapshot=[owner,...Object.keys(positions).sort().map(k=>[k,...positions[k].map(Math.round)])];
+      location.href='board.html#scene/'+lesson.id+'/'+encodeURIComponent(JSON.stringify(snapshot));
+    };
     rate=1;el('rate').textContent='1×';
     el('reset').onclick=defaults;
     el('undo').onclick=()=>{remember();decision(root);showCourt()};
@@ -131,6 +139,7 @@ const Simulator=(()=>{
     draw(snapshot,focused);
     labelControl();
     const done=finished&&result;
+    el('board').textContent=done&&!result.next?'带入决策点':'带到战术板';
     el('after').hidden=!done;
     el('next').hidden=!done?.next;
     const read=lesson.id==='T09'?'观察红 5 号和弱侧红 2 号。可换一种防守，对比同一传球。':

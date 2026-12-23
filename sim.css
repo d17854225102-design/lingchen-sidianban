@@ -1,4 +1,19 @@
 .topic{display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--rule)}
+.catalog-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.board-link,#sim-board,#film-board{display:inline-flex;align-items:center;gap:7px;text-decoration:none;padding:11px 15px;color:white;background:var(--accent);border-radius:9px;font-size:14px;font-weight:600;white-space:nowrap}
+.board-link:hover,#sim-board:hover,#film-board:hover{background:#064c41;color:white}
+#viewer .line{flex-wrap:wrap}
+#viewer #videoTitle{flex:1 1 130px}
+#film-board{margin-left:auto}
+@media(max-width:620px){
+ #viewer #videoTitle{flex-basis:100%}
+ #film-board,#film-sim{margin:0;padding:9px;font-size:12px}
+ #viewer #close{margin-left:auto}
+ .board-link{padding:10px;font-size:13px}
+ .sim-nav{flex-wrap:wrap;gap:3px}
+ .sim-nav>div{gap:10px}
+ #sim-board{padding:9px 10px;font-size:12px}
+}
 .topic .row{border:0;min-width:0;flex:1}
 .try,#film-sim{font-size:14px;font-weight:600;white-space:nowrap;background:#e2eee7;color:#095c4d;padding:10px 14px;border-radius:8px;text-decoration:none}
 .try:hover,#film-sim:hover{background:#075e50;color:white}
