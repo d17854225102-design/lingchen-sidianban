@@ -1,11 +1,7 @@
-# 凌晨四点半
+# 凌晨四点半 · 篮球战术
 
-[进入篮球互动课堂](https://d17854225102-design.github.io/lingchen-sidianban/)
+[进入战术课堂](https://d17854225102-design.github.io/lingchen-sidianban/)
 
-从首页按主题选课，或直接搜索动作、战术和判例。
+在课堂中按分类、编号或名称查找战术。10 个分类涵盖 80 个主题，共 82 段视频。新增的 75 段中文讲解可点击视频下方的文字回看对应片段。牛角战术还可以切换防守情境，练习传球选择。
 
-- [篮球技术](https://d17854225102-design.github.io/lingchen-sidianban/#skills)　切换左右脚，观察前转身时中枢脚的位置。
-- [篮球战术](https://d17854225102-design.github.io/lingchen-sidianban/#tactics)　观察防守人的位置，再选一条传球路线。
-- [篮球规则](https://d17854225102-design.github.io/lingchen-sidianban/#rules)　对比两次跳投的起跳位置，判断进球算几分。
-
-打开「课程地图」可以观看高位挡拆、电梯门、牛角战术、2-3 联防和 3-2 联防的教学动画。
+战术动画展示一种简化的攻防情境。动作经过放慢处理，实际时机和选择取决于场上的空间与防守。
