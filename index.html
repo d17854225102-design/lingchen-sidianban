@@ -65,9 +65,26 @@ body:has(#map:not([hidden])) .bar{height:68px}
 .row .num{font:italic 18px Georgia,serif;color:#ae4f1d}
 .row strong{display:block;font-size:17px;line-height:1.4}
 .row small{display:block;font-size:14px;line-height:1.45;margin-top:2px}
-@media(min-width:900px){
- .topic .name{display:grid;grid-template-columns:clamp(250px,32%,380px) minmax(0,1fr);gap:14px;align-items:center}
- .topic .name small{margin:0}
+@media(min-width:720px){
+ #rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,2vw,36px)}
+ #rows h2,#rows .empty{grid-column:1/-1}
+ #rows .topic{container:tactic / inline-size;position:relative;gap:8px}
+ #rows .row{padding:8px 0;gap:8px}
+ #rows .name small{margin:1px 0 0}
+ #rows .try{padding:10px}
+ #rows .try,#rows .go{font-size:13px}
+}
+@media(min-width:1240px){
+ #rows{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* 窄列里将两个操作上下排，给战术说明留出完整的行宽。 */
+@container tactic (width < 405px){
+ #rows .row{min-height:76px;padding:10px 0}
+ #rows .go,#rows .try{width:72px;text-align:center}
+ #rows .go{align-self:flex-start;line-height:22px}
+ #rows .try{position:absolute;bottom:9px;right:0;padding:5px 0;line-height:18px}
+ #rows .name strong{font-size:16px}
+ #rows .name small{font-size:13px}
 }
 .row .go{font-weight:600;color:var(--accent);white-space:nowrap;font-size:14px}
 .row:hover .go{text-decoration:underline;text-underline-offset:5px}
@@ -93,7 +110,7 @@ body:has(#map:not([hidden])) .bar{height:68px}
 @media(prefers-reduced-motion:reduce){.enter svg{transition:none}}
 </style>
 <link rel="stylesheet" href="sim.css?v=board1">
-<meta name="site-build" content="80553479702717fd58bb48b7905dd564ab99096194bace2b178643bdfeb9e429">
+<meta name="site-build" content="87a0087e9d2cce715746c8f1b5b343253bf538d3ab08ef4d4b80419d7a7f7122">
 </head>
 <body>
 <header><div class="wrap bar"><div class="brand"><i class="ball" aria-hidden="true"></i>凌晨四点半</div><span class="en" aria-hidden="true">04:30</span></div></header>
