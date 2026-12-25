@@ -27,15 +27,17 @@ header{background:transparent;border:0}
 .gate:hover svg,.gate:focus-visible svg{transform:translateX(4px)}
 .print{width:100%;max-width:max(440px,74svh);justify-self:center;aspect-ratio:1;background:#094d3e url('categories.webp') 50% 50%/301% auto no-repeat;border-radius:16px}
 
-.map{max-width:910px;margin:32px auto 80px}
+.map{max-width:910px;margin:14px auto 48px}
+body:has(#map:not([hidden])) .bar{height:68px}
 .back,#crumb button{color:var(--accent);font-size:14px;letter-spacing:0;padding:8px 0}
-.filters{display:flex;gap:12px;align-items:center;margin-bottom:22px}
-.filters input,.filters select{min-width:0;border:1px solid var(--rule);border-radius:9px;padding:13px;background:#fffefa;font-size:16px}
+.filters{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.filters input,.filters select{min-width:0;border:1px solid var(--rule);border-radius:9px;padding:10px 12px;background:#fffefa;font-size:16px;min-height:42px}
 .filters input{flex:1}
 #match{font-size:14px;color:#48625a;white-space:nowrap}
-#rows h2{margin:0;padding:24px 0 12px;font-size:16px;color:var(--accent);border-bottom:1px solid var(--rule);letter-spacing:1px}
+#rows h2{margin:0;padding:18px 0 8px;font-size:16px;color:var(--accent);border-bottom:1px solid var(--rule);letter-spacing:1px}
+#rows h2:first-child{padding-top:10px}
 #rows .empty{margin:24px 0;color:#526663}
-.row .num{min-width:30px}
+.row .num{min-width:24px}
 .row .name{min-width:0;overflow-wrap:anywhere}
 #viewer{max-height:94dvh;padding:clamp(12px,2vw,22px)}
 #viewer video{max-height:50dvh;aspect-ratio:16/9}
@@ -50,17 +52,22 @@ header{background:transparent;border:0}
 .disclaimer{color:#586e68;font-size:12px;margin-top:16px}
 @media(max-width:620px){
  .filters{gap:8px;flex-wrap:wrap;margin-bottom:10px}.filters input{flex-basis:100%}
- .filters select{flex:1}.map{margin:18px auto 40px}
+ .filters select{flex:1}.map{margin:7px auto 32px}
+ body:has(#map:not([hidden])) .bar{height:56px}
  #chapters{grid-template-columns:1fr;gap:2px}
  #chapters button{padding:7px 6px;font-size:13px}
  #viewer .line{font-size:15px}#viewer video{margin-top:8px}
 }
-.map h1{margin:18px 0 30px;font-size:clamp(34px,4vw,52px);font-weight:850}
+.map h1{margin:6px 0 14px;font-size:clamp(29px,3.2vw,40px);font-weight:850}
 #rows{border-top:2px solid #173e38}
-.row{padding:21px 4px;gap:22px;min-height:84px}
-.row .num{font:italic 20px Georgia,serif;color:#ae4f1d}
-.row strong{display:block;font-size:19px;line-height:1.5}
-.row small{display:block;font-size:14px;line-height:1.65;margin-top:3px}
+.row{padding:9px 4px;gap:14px;min-height:58px}
+.row .num{font:italic 18px Georgia,serif;color:#ae4f1d}
+.row strong{display:block;font-size:17px;line-height:1.4}
+.row small{display:block;font-size:14px;line-height:1.45;margin-top:2px}
+@media(min-width:900px){
+ .topic .name{display:grid;grid-template-columns:40% minmax(0,1fr);gap:14px;align-items:center}
+ .topic .name small{margin:0}
+}
 .row .go{font-weight:600;color:var(--accent);white-space:nowrap;font-size:14px}
 .row:hover .go{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:850px){
@@ -76,7 +83,7 @@ header{background:transparent;border:0}
 @media(max-width:540px){
  .bar{height:64px}.gate{min-height:calc(100svh - 64px);padding:24px 0 40px;gap:26px}
  .print{width:min(100%,46svh)}.gate p{font-size:16px}
- .row{gap:12px;padding:16px 0}.row .num{font-size:16px}
+ .row{gap:10px;padding:9px 0}.row .num{font-size:16px}
  .row strong{font-size:16px}.row small,.row .go{font-size:12px}
  .top{gap:5px}.top #other{flex-shrink:0}#crumb{letter-spacing:0}
 }
@@ -85,7 +92,7 @@ header{background:transparent;border:0}
 @media(prefers-reduced-motion:reduce){.enter svg{transition:none}}
 </style>
 <link rel="stylesheet" href="sim.css?v=board1">
-<meta name="site-build" content="b5d1863f14573f66d5215cd455d78e1148a650216e0889cddb3945045b9a6065">
+<meta name="site-build" content="09954e61c5091132b02cdd72d6ffdc07242ba3853d36af051e3aea24155564f9">
 </head>
 <body>
 <header><div class="wrap bar"><div class="brand"><i class="ball" aria-hidden="true"></i>凌晨四点半</div><span class="en" aria-hidden="true">04:30</span></div></header>
