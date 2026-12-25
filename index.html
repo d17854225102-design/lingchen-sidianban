@@ -27,7 +27,8 @@ header{background:transparent;border:0}
 .gate:hover svg,.gate:focus-visible svg{transform:translateX(4px)}
 .print{width:100%;max-width:max(440px,74svh);justify-self:center;aspect-ratio:1;background:#094d3e url('categories.webp') 50% 50%/301% auto no-repeat;border-radius:16px}
 
-.map{max-width:910px;margin:14px auto 48px}
+.map{margin:14px auto 48px}
+body:has(#map:not([hidden])) .wrap{width:calc(100% - 2 * clamp(12px,3vw,64px))}
 body:has(#map:not([hidden])) .bar{height:68px}
 .back,#crumb button{color:var(--accent);font-size:14px;letter-spacing:0;padding:8px 0}
 .filters{display:flex;gap:12px;align-items:center;margin-bottom:14px}
@@ -65,7 +66,7 @@ body:has(#map:not([hidden])) .bar{height:68px}
 .row strong{display:block;font-size:17px;line-height:1.4}
 .row small{display:block;font-size:14px;line-height:1.45;margin-top:2px}
 @media(min-width:900px){
- .topic .name{display:grid;grid-template-columns:40% minmax(0,1fr);gap:14px;align-items:center}
+ .topic .name{display:grid;grid-template-columns:clamp(250px,32%,380px) minmax(0,1fr);gap:14px;align-items:center}
  .topic .name small{margin:0}
 }
 .row .go{font-weight:600;color:var(--accent);white-space:nowrap;font-size:14px}
@@ -92,7 +93,7 @@ body:has(#map:not([hidden])) .bar{height:68px}
 @media(prefers-reduced-motion:reduce){.enter svg{transition:none}}
 </style>
 <link rel="stylesheet" href="sim.css?v=board1">
-<meta name="site-build" content="09954e61c5091132b02cdd72d6ffdc07242ba3853d36af051e3aea24155564f9">
+<meta name="site-build" content="80553479702717fd58bb48b7905dd564ab99096194bace2b178643bdfeb9e429">
 </head>
 <body>
 <header><div class="wrap bar"><div class="brand"><i class="ball" aria-hidden="true"></i>凌晨四点半</div><span class="en" aria-hidden="true">04:30</span></div></header>
