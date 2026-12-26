@@ -117,9 +117,10 @@ const PlayEngine = (()=>{
     for(const [key,point] of Object.entries(edits)){
       if(key in desired&&!(inbound(id)&&key===owner))desired[key]=inside(point,full);
     }
+    const adjustmentStart=.53;
     const before=t=>{
       const p=pnr?pick(opts,t):raw(t);
-      const u=ease((t-.53)/.47);
+      const u=ease((t-adjustmentStart)/(1-adjustmentStart));
       for(const key of Object.keys(p)){
         if(dist(base[key],desired[key])>.01)p[key]=mix(p[key],desired[key],u);
       }
@@ -127,7 +128,11 @@ const PlayEngine = (()=>{
     };
     const positions=before(1);
     const ball=pnr?[[0,'A1']]:source.ball;
+    // Skip the film's still introduction, preserving the first pass and defensive adjustments.
+    const firstMove=pnr?1:source.frames.findIndex(frame=>frame.some((v,i)=>v!==source.frames[0][i]));
+    const leadIn=Math.min(Math.max(0,firstMove-1)/32,ball[1]?.[0]??1,adjustmentStart);
     function start(t){
+      t=leadIn+(1-leadIn)*clamp(t);
       const p=before(t);
       let i=0;
       while(i+1<ball.length&&ball[i+1][0]<=t)i++;
@@ -139,7 +144,7 @@ const PlayEngine = (()=>{
       }
       return {p,b,held:k};
     }
-    return {id,owner,target,focus,full,start,positions,entry:inbound(id),opts};
+    return {id,owner,target,focus,full,start,leadIn,positions,entry:inbound(id),opts};
   }
   function hand(p,full){
     const k=full?44:35;

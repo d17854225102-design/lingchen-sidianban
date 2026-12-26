@@ -83,7 +83,7 @@ const Simulator=(()=>{
   }
   function decision(snapshot,last=null){
     stop();state=snapshot;prior=last;result=null;action=null;
-    duration=prior?branch:intro;clock=duration;actions();paint();
+    duration=prior?branch:intro*(1-root.leadIn);clock=duration;actions();paint();
   }
   function actions(){
     el('ask').textContent='蓝 '+n(state.owner)+' 号'+(state.entry?'发界外球':'怎么打？');
@@ -118,11 +118,14 @@ const Simulator=(()=>{
     court().scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
   }
   function run(){
-    stop();playing=true;stamp=performance.now();paint();raf=requestAnimationFrame(tick);
+    stop();playing=true;stamp=null;paint();raf=requestAnimationFrame(tick);
   }
   function tick(ts){
     if(!playing)return;
-    clock=Math.min(duration,clock+Math.min(100,ts-stamp)/1000*rate);stamp=ts;
+    // The first frame timestamp can precede the click. Use only frame timestamps.
+    const elapsed=stamp===null?0:Math.max(0,Math.min(100,ts-stamp));
+    stamp=ts;
+    clock=Math.min(duration,clock+elapsed/1000*rate);
     if(clock>=duration)stop();
     paint();if(playing)raf=requestAnimationFrame(tick);
   }
