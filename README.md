@@ -1,6 +1,8 @@
-# 凌晨四点半 · 篮球战术
+# 凌晨四点半 · 篮球战术与术语
 
-[进入战术课堂](https://d17854225102-design.github.io/lingchen-sidianban/)
+[篮球战术](https://d17854225102-design.github.io/lingchen-sidianban/#tactics) · [篮球术语](https://d17854225102-design.github.io/lingchen-sidianban/#terms)
+
+术语目录支持中文、英文、别称和缩写查询。搜索「掩护」、Screen 或 Pick 会找到同一词条。打开[短顺下](https://d17854225102-design.github.io/lingchen-sidianban/#terms/short-roll)，可以对照两种跑法的动画。
 
 [打开我的战术板](https://d17854225102-design.github.io/lingchen-sidianban/board.html) · [导入高位挡拆](https://d17854225102-design.github.io/lingchen-sidianban/board.html#T09)
 
